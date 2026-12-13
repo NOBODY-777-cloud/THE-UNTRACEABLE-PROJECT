@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOBODY — LEVEL 04</title>
+
+<style>
+body {
+    background: #050505;
+    color: #bbb;
+    font-family: monospace;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 70px auto;
+    border: 1px solid #333;
+    padding: 30px 20px;
+}
+
+h1 {
+    letter-spacing: 8px;
+    color: #eee;
+}
+
+input {
+    background: #111;
+    border: 1px solid #555;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+button {
+    background: #222;
+    color: white;
+    border: 1px solid #777;
+    padding: 12px 25px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 25px;
+}
+
+#reveal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#reveal.show {
+    display: flex;
+    animation: flash 0.25s ease-out;
+}
+
+@keyframes flash {
+    0% { background: #fff; }
+    100% { background: #000; }
+}
+
+.fragment {
+    color: #e00000;
+    font-size: clamp(70px, 20vw, 150px);
+    font-weight: bold;
+    letter-spacing: 10px;
+    text-shadow: 0 0 25px #900;
+}
+
+#reveal p {
+    color: #777;
+    letter-spacing: 5px;
+}
+
+#continue {
+    display: none;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #777;
+    padding: 15px 30px;
+    margin-top: 35px;
+}
+
+#continue:hover {
+    background: #222;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>NOBODY</h1>
+    <p>LEVEL 04 — THE ECHO</p>
+    <p style="color:#666;">DOCUMENT 004 — CLASSIFIED</p>
+
+    <h3>I HAVE NO VOICE,</h3>
+    <h3>BUT I CAN REPEAT YOUR WORDS.</h3>
+    <h3>WHAT AM I?</h3>
+
+    <input id="answer" placeholder="ENTER THE CODE">
+    <br>
+    <button onclick="checkAnswer()">SUBMIT</button>
+
+    <p id="result"></p>
+</div>
+
+<div id="reveal">
+    <div class="fragment">THE</div>
+    <p>FRAGMENT 01</p>
+    <p>YOU FOUND SOMETHING.</p>
+    <a id="continue" href="level5.html">CONTINUE →</a>
+</div>
+
+<script>
+function checkAnswer() {
+    const answer = document.getElementById("answer")
+        .value.trim().toUpperCase();
+
+    if (answer === "ECHO") {
+        document.getElementById("result").innerText =
+            "ACCESS GRANTED.";
+
+        document.getElementById("reveal")
+            .classList.add("show");
+
+        setTimeout(function() {
+            document.getElementById("continue").style.display =
+                "inline-block";
+        }, 1200);
+
+    } else {
+        document.getElementById("result").innerText =
+            "ACCESS DENIED.";
+    }
+}
+</script>
+
+</body>
+</html>

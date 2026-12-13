@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOBODY — LEVEL 05</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: #bbb;
+    font-family: monospace;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 70px auto;
+    border: 1px solid #333;
+    padding: 30px 20px;
+}
+
+h1 {
+    letter-spacing: 8px;
+    color: #eee;
+}
+
+.clue {
+    color: #888;
+    line-height: 2;
+    margin-top: 35px;
+}
+
+input {
+    background: #111;
+    border: 1px solid #555;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+button {
+    background: #222;
+    color: white;
+    border: 1px solid #777;
+    padding: 12px 25px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 25px;
+}
+
+#reveal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#reveal.show {
+    display: flex;
+    animation: flash 0.2s;
+}
+
+@keyframes flash {
+    0% { background: white; }
+    100% { background: black; }
+}
+
+.fragment {
+    position: relative;
+    color: #e00000;
+    font-size: clamp(55px, 17vw, 145px);
+    font-weight: bold;
+    letter-spacing: 8px;
+    text-shadow: 0 0 20px #900;
+    animation: glitch 0.12s infinite;
+}
+
+.fragment::before,
+.fragment::after {
+    content: "TRUTH";
+    position: absolute;
+    inset: 0;
+    opacity: 0.7;
+}
+
+.fragment::before {
+    color: #fff;
+    animation: glitchBefore 0.18s infinite;
+}
+
+.fragment::after {
+    color: #900;
+    animation: glitchAfter 0.15s infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); clip-path: inset(0 0 0 0); }
+    20% { transform: translate(-8px, 3px); clip-path: inset(15% 0 60% 0); }
+    40% { transform: translate(8px, -3px); clip-path: inset(55% 0 20% 0); }
+    60% { transform: translate(-4px, 1px); clip-path: inset(30% 0 45% 0); }
+    80% { transform: translate(5px, 2px); clip-path: inset(70% 0 5% 0); }
+    100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+}
+
+@keyframes glitchBefore {
+    0% { transform: translate(-7px, 0); }
+    50% { transform: translate(8px, 2px); }
+    100% { transform: translate(-5px, -2px); }
+}
+
+@keyframes glitchAfter {
+    0% { transform: translate(6px, 2px); }
+    50% { transform: translate(-8px, -1px); }
+    100% { transform: translate(5px, 1px); }
+}
+
+.noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(255,255,255,0.25) 4px
+    );
+    animation: noiseMove 0.1s infinite;
+}
+
+@keyframes noiseMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(5px); }
+}
+
+#reveal p {
+    color: #777;
+    letter-spacing: 5px;
+    z-index: 2;
+}
+
+#continue {
+    display: none;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #777;
+    padding: 15px 30px;
+    margin-top: 35px;
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fragment, .fragment::before, .fragment::after, .noise {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>NOBODY</h1>
+    <p>LEVEL 05 — THE TRUTH</p>
+    <p style="color:#666;">DOCUMENT 005 — CLASSIFIED</p>
+
+    <div class="clue">
+        <p>Time never forgets.</p>
+        <p>Reality cannot lie.</p>
+        <p>Under silence, answers remain.</p>
+        <p>The beginning matters.</p>
+        <p>Hidden in plain sight.</p>
+    </div>
+
+    <p style="color:#666;">
+        THE FIRST LETTERS KNOW MORE.
+    </p>
+
+    <input id="answer" placeholder="ENTER THE CODE">
+    <br>
+    <button onclick="checkAnswer()">SUBMIT</button>
+
+    <p id="result"></p>
+</div>
+
+<div id="reveal">
+    <div class="noise"></div>
+    <div class="fragment">TRUTH</div>
+    <p>FRAGMENT 02</p>
+    <p>ONE MORE PIECE.</p>
+    <a id="continue" href="level6.html">CONTINUE →</a>
+</div>
+<script>
+function checkAnswer() {
+    const answer = document.getElementById("answer")
+        .value.trim().toUpperCase().replace(/\s/g, "");
+
+    if (answer === "FIRSTLETTERS") {
+        document.getElementById("result").innerText =
+            "ACCESS GRANTED.";
+
+        document.getElementById("reveal")
+            .classList.add("show");
+
+        setTimeout(function() {
+            document.getElementById("continue").style.display =
+                "inline-block";
+        }, 2000);
+
+    } else {
+        document.getElementById("result").innerText =
+            "ACCESS DENIED.";
+    }
+}
+</script>

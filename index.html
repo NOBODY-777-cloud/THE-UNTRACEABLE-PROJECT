@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOBODY — Archive</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050505;
+    color: #d6d6d6;
+    font-family: monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 650px;
+}
+
+.warning {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+h1 {
+    color: #eeeeee;
+    font-size: 58px;
+    letter-spacing: 15px;
+    margin: 35px 0 10px;
+}
+
+.subtitle {
+    color: #555;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.line {
+    width: 100%;
+    height: 1px;
+    background: #333;
+    margin: 35px 0;
+}
+
+.message {
+    color: #999;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.puzzle {
+    margin-top: 35px;
+    color: #aaa;
+    line-height: 2;
+    letter-spacing: 3px;
+}
+
+input {
+    margin-top: 25px;
+    background: transparent;
+    border: 1px solid #444;
+    padding: 13px;
+    color: white;
+    width: 100%;
+    font-family: monospace;
+    text-align: center;
+    outline: none;
+}
+
+button {
+    margin-top: 12px;
+    padding: 12px 30px;
+    background: #ddd;
+    color: #050505;
+    border: none;
+    cursor: pointer;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+#result {
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="warning">UNKNOWN ARCHIVE // 2026</div>
+
+<h1>NOBODY</h1>
+
+<div class="subtitle">THE UNTRACEABLE PROJECT</div>
+
+<div class="line"></div>
+
+<div class="message">
+WE WERE NEVER HERE.<br>
+THIS ARCHIVE SHOULD NOT EXIST.<br>
+IF YOU FOUND IT, YOU ARE ALREADY INVOLVED.
+</div>
+
+<div class="puzzle">
+03 08 05 03 11<br>
+20 08 05<br>
+19 15 21 18 03 05
+</div>
+
+<input id="answer" placeholder="ENTER YOUR ANSWER">
+
+<button onclick="checkAnswer()">SUBMIT</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function checkAnswer() {
+    const answer = document.getElementById("answer").value
+        .toUpperCase()
+        .replace(/\s/g, "");
+
+    if (answer === "CHECKTHESOURCE") {
+        document.getElementById("result").innerText =
+            "ACCESS GRANTED. FIND THE NEXT CLUE.";
+    } else {
+        document.getElementById("result").innerText =
+            "ACCESS DENIED.";
+    }
+}
+</script>
+
+</body>
+</html>

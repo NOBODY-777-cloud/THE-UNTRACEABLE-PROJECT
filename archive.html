@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOBODY — Level 02</title>
+
+<style>
+body {
+    background: #050505;
+    color: #aaa;
+    font-family: monospace;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+h1 {
+    color: #eee;
+    letter-spacing: 10px;
+    font-size: 38px;
+}
+
+.line {
+    border-top: 1px solid #333;
+    margin: 30px 0;
+}
+
+.document {
+    border: 1px solid #333;
+    padding: 25px;
+    text-align: left;
+    line-height: 2;
+    color: #888;
+}
+
+input {
+    background: transparent;
+    border: 1px solid #555;
+    color: white;
+    padding: 14px;
+    width: 85%;
+    margin-top: 25px;
+    text-align: center;
+    font-family: monospace;
+}
+
+button {
+    background: #ddd;
+    color: #050505;
+    border: none;
+    padding: 13px 30px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-family: monospace;
+}
+
+#result {
+    margin-top: 25px;
+}
+
+a {
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<p>UNKNOWN ARCHIVE // FILE 002</p>
+
+<h1>THE ARCHIVE</h1>
+
+<p>LEVEL 02 — CLASSIFIED DOCUMENT</p>
+
+<div class="line"></div>
+
+<div class="document">
+
+<p>DOCUMENT: 002-A</p>
+<p>STATUS: RECOVERED</p>
+<p>AUTHOR: UNKNOWN</p>
+
+<div class="line"></div>
+
+<p>Records are never complete.</p>
+<p>Every detail has a purpose.</p>
+<p>Always question what you see.</p>
+<p>Do not trust the obvious.</p>
+<p>Before reading, observe.</p>
+<p>Every answer leaves a trace.</p>
+<p>The beginning matters.</p>
+<p>Watch the first position.</p>
+<p>Every line hides something.</p>
+<p>Examine the document again.</p>
+<p>Nothing is accidental.</p>
+
+<div class="line"></div>
+
+<p>NOTE: THE FIRST POSITION IS NEVER ACCIDENTAL.</p>
+
+</div>
+
+<p>ENTER THE HIDDEN MESSAGE</p>
+
+<input id="answer" placeholder="YOUR ANSWER">
+
+<br>
+
+<button onclick="checkAnswer()">SUBMIT</button>
+
+<p id="result"></p>
+
+<p><a href="index.html">← RETURN TO LEVEL 01</a></p>
+
+</div>
+
+<script>
+function checkAnswer() {
+    const answer = document.getElementById("answer")
+        .value.toUpperCase().replace(/\s/g, "");
+
+    if (answer === "READBETWEEN") {
+        document.getElementById("result").innerText =
+            "ACCESS GRANTED. LEVEL 02 COMPLETE.";
+    } else {
+        document.getElementById("result").innerText =
+            "ACCESS DENIED.";
+    }
+}
+</script>
+
+</body>
+</html>

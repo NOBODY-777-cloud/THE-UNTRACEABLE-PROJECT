@@ -126,8 +126,8 @@ function checkAnswer() {
         .value.toUpperCase().replace(/\s/g, "");
 
     if (answer === "READBETWEEN") {
-        document.getElementById("result").innerText =
-            "ACCESS GRANTED. LEVEL 02 COMPLETE.";
+        document.getElementById("result").innerHTML =
+    'ACCESS GRANTED. LEVEL 02 COMPLETE.<br><br><a href="level3.html" style="color:#aaa;">OPEN LEVEL 03 →</a>';
     } else {
         document.getElementById("result").innerText =
             "ACCESS DENIED.";

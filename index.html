@@ -135,8 +135,9 @@ function checkAnswer() {
         .replace(/\s/g, "");
 
     if (answer === "CHECKTHESOURCE") {
-        document.getElementById("result").innerText =
-            "ACCESS GRANTED. FIND THE NEXT CLUE.";
+        document.getElementById("result").innerHTML =
+            'ACCESS GRANTED. FIND THE NEXT CLUE.<br><br>' +
+            '<a href="archive.html" style="color:#aaa;">OPEN THE ARCHIVE -</a>';
     } else {
         document.getElementById("result").innerText =
             "ACCESS DENIED.";

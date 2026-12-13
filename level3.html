@@ -69,8 +69,8 @@ function checkAnswer() {
         .toUpperCase().replace(/\s/g, "");
 
     if (answer === "THEKEYISNOTTHEANSWER") {
-        document.getElementById("result").innerText =
-            "ACCESS GRANTED. LEVEL 03 COMPLETE.";
+        document.getElementById("result").innerHTML =
+    'ACCESS GRANTED. LEVEL 03 COMPLETE.<br><br><a href="level4.html" style="color:#aaa;">CONTINUE →</a>'
     } else {
         document.getElementById("result").innerText =
             "ACCESS DENIED.";
